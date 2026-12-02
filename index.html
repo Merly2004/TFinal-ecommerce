@@ -169,7 +169,53 @@
     <span id="toastMessage">Producto agregado al carrito</span>
   </div>
 
+  <!-- TOAST DE NOTIFICACIÓN -->
+  <div id="toastNotification" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 modal-enter">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Producto agregado al carrito</span>
+  </div>
+
+  <!-- WIDGET FLOTANTE DEL CHATBOT DE AZURE -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <!-- Ventana desplegable del chat -->
+    <div id="azureChatBox" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden modal-enter">
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <div>
+            <h4 class="text-xs font-bold">Asistente Virtual InnovVentas</h4>
+            <p class="text-[10px] text-blue-100">Azure AI Bot Service</p>
+          </div>
+        </div>
+        <button onclick="toggleAzureChat()" class="text-white/80 hover:text-white text-sm font-bold px-1.5">✕</button>
+      </div>
+
+      <!-- PEGA AQUÍ EL IFRAME DE WEB CHAT DE AZURE -->
+      <div class="h-96 bg-slate-50">
+        <iframe
+          src="https://webchat.botframework.com/embed/innovventas-bot-2027?s=8jPkb4GLWuzppfJD9iV7jySm8yNASZKrHTRwbIXZ3MlCFpzEywu0JQQJ99CLAC4f1cMAArohAAABAZBS1FHC.BfpHXtGnxdp9V02SjrjdTGIA0W7CpUODOy2vMNnzJzErc6A6jYCUJQQJ99CLACrJL3JAArohAAABAZBSmhhI"
+          class="w-full h-full border-0"
+          title="Chatbot InnovVentas"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Botón flotante para abrir/cerrar -->
+    <button
+      onclick="toggleAzureChat()"
+      class="flex items-center gap-2 px-4 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-lg shadow-blue-600/30 transition"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+      <span>Asistente IA</span>
+    </button>
+  </div>
+
   <script>
+    function toggleAzureChat() {
+      document.getElementById("azureChatBox").classList.toggle("hidden");
+    }
     const products = [
       {
         id: "LAP-01",
