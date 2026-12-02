@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InnovVentas | E-Commerce Tecnológico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="filterCategory('Todos')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-xl tracking-tight text-slate-900">Innov<span class="text-blue-600">Ventas</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">E-Commerce Tech</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Buscar laptops, monitores, periféricos..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm transition outline-none"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="toggleCartDrawer()" class="relative p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition border border-blue-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span id="cartBadge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER HERO -->
+  <section class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="max-w-2xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-sky-300 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Catálogo Tecnológico InnovVentas
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Equipos tecnológicos con <span class="text-sky-400">stock verificado y garantía oficial</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Explora laptops, monitores, periféricos y smartphones disponibles en <strong>InnovVentas</strong>. Filtra por categoría, revisa especificaciones y gestiona tu carrito de compras.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#catalogo" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition">
+            Explorar Catálogo
+          </a>
+          <button onclick="toggleCartDrawer()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition">
+            Ver Carrito
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full md:w-80 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Beneficios de Compra</span>
+          <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold">Activo</span>
+        </div>
+        <ul class="space-y-2 text-xs text-slate-200">
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span>Garantía oficial en equipos y accesorios</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span>Boleta o factura electrónica disponible</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span>Despacho a Lima y provincias</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL: FILTROS Y CATÁLOGO -->
+  <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Catálogo Tecnológico</h2>
+        <p class="text-xs text-slate-500">Todos los equipos cuentan con garantía oficial y envío asegurado a nivel nacional.</p>
+      </div>
+      <div id="categoryTabs" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p><strong>InnovVentas</strong> — Plataforma E-Commerce Tecnológico</p>
+      <p class="text-slate-400">Catálogo y Carrito de Compras</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DETALLES DE PRODUCTO -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 modal-enter">
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL DEL CARRITO DE COMPRAS -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h3 class="font-bold text-lg text-slate-900">Tu Carrito de Compras</h3>
+          <span id="drawerCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">0 ítems</span>
+        </div>
+        <button onclick="toggleCartDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4 custom-scroll"></div>
+
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div class="flex justify-between text-sm text-slate-600">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold">S/ 0.00</span>
+        </div>
+        <div class="flex justify-between text-sm text-emerald-600">
+          <span>Envío Express</span>
+          <span class="font-semibold">Gratis</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+          <span>Total a pagar</span>
+          <span id="cartTotal">S/ 0.00</span>
+        </div>
+        <button onclick="checkoutSimulation()" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition">
+          Finalizar Compra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN -->
+  <div id="toastNotification" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 modal-enter">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Producto agregado al carrito</span>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: "LAP-01",
+        name: "Laptop ASUS VivoBook Pro 15 OLED",
+        category: "Laptops",
+        price: 3899.00,
+        stock: 7,
+        specs: "AMD Ryzen 7 6800H • 16GB RAM DDR5 • 512GB SSD NVMe • RTX 3050 4GB • Pantalla 15.6'' FHD OLED",
+        warranty: "12 meses garantía oficial ASUS Perú",
+        svgType: "laptop"
+      },
+      {
+        id: "LAP-02",
+        name: "Laptop Lenovo ThinkPad E14 Gen 5",
+        category: "Laptops",
+        price: 3250.00,
+        stock: 4,
+        specs: "Intel Core i5-1335U • 16GB RAM • 512GB SSD • Windows 11 Pro • Chasis de aluminio grado militar",
+        warranty: "24 meses garantía corporativa Lenovo",
+        svgType: "laptop"
+      },
+      {
+        id: "MON-01",
+        name: "Monitor Gamer LG UltraGear 27'' QHD",
+        category: "Monitores",
+        price: 1199.00,
+        stock: 11,
+        specs: "Panel IPS 2560x1440 (2K) • 165Hz • 1ms GtG • HDR10 • Compatible con NVIDIA G-SYNC y FreeSync",
+        warranty: "12 meses garantía oficial LG",
+        svgType: "monitor"
+      },
+      {
+        id: "PER-01",
+        name: "Teclado Mecánico Logitech G Pro X",
+        category: "Periféricos",
+        price: 459.00,
+        stock: 15,
+        specs: "Switches GX Blue Clicky intercambiables • Iluminación RGB LIGHTSYNC • Cable desmontable USB",
+        warranty: "12 meses garantía oficial Logitech",
+        svgType: "keyboard"
+      },
+      {
+        id: "PER-02",
+        name: "Mouse Inalámbrico Logitech MX Master 3S",
+        category: "Periféricos",
+        price: 389.00,
+        stock: 9,
+        specs: "Sensor 8000 DPI sobre cristal • Clics silenciosos • Rueda electromagnética MagSpeed • USB-C",
+        warranty: "12 meses garantía oficial Logitech",
+        svgType: "mouse"
+      },
+      {
+        id: "SMP-01",
+        name: "Smartphone Samsung Galaxy S24 256GB",
+        category: "Smartphones",
+        price: 3499.00,
+        stock: 3,
+        specs: "Pantalla Dynamic AMOLED 2X 6.2'' 120Hz • Galaxy AI integrado • Cámara Triple 50MP • 8GB RAM",
+        warranty: "12 meses garantía oficial Samsung Perú",
+        svgType: "phone"
+      }
+    ];
+
+    let cart = [];
+    let currentCategory = "Todos";
+    let searchQuery = "";
+
+    function getProductSVG(type) {
+      const icons = {
+        laptop: `<svg class="w-20 h-20 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+        monitor: `<svg class="w-20 h-20 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm8 11v4m-4 0h8"/></svg>`,
+        keyboard: `<svg class="w-20 h-20 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm4 3h.01M11 10h.01M15 10h.01M19 10h.01M7 14h10"/></svg>`,
+        mouse: `<svg class="w-20 h-20 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3a5 5 0 00-5 5v8a5 5 0 0010 0V8a5 5 0 00-5-5zm0 0v5"/></svg>`,
+        phone: `<svg class="w-20 h-20 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`
+      };
+      return icons[type] || icons.laptop;
+    }
+
+    function renderCategories() {
+      const categories = ["Todos", "Laptops", "Monitores", "Periféricos", "Smartphones"];
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = categories.map(cat => `
+        <button onclick="filterCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+          currentCategory === cat
+            ? "bg-blue-600 text-white shadow-sm"
+            : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+        }">${cat}</button>
+      `).join("");
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.toLowerCase().trim();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "Todos" || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.specs.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200">
+          <p class="text-slate-500 text-sm">No se encontraron productos para tu búsqueda.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-slate-50 to-blue-50/60 flex items-center justify-center relative border-b border-slate-100">
+              ${getProductSVG(p.svgType)}
+              <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-slate-700 border border-slate-200 shadow-2xs">${p.category}</span>
+              <span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                p.stock > 5 ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200"
+              }">Stock: ${p.stock} unid.</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-base text-slate-900 line-clamp-1">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${p.specs}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2">
+            <div class="flex items-baseline justify-between mb-3">
+              <span class="text-xl font-extrabold text-slate-900">S/ ${p.price.toLocaleString('es-PE', {minimumFractionDigits: 2})}</span>
+              <span class="text-[11px] text-slate-400">SKU: ${p.id}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="showProductModal('${p.id}')" class="py-2 px-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition">Ver detalles</button>
+              <button onclick="addToCart('${p.id}')" class="py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-xs">Agregar</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const modal = document.getElementById("productModal");
+      document.getElementById("productModalContent").innerHTML = `
+        <div class="p-6 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">${p.category} • SKU: ${p.id}</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-2">${p.name}</h3>
+            </div>
+            <button onclick="closeProductModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 flex items-center justify-center border border-slate-100">
+            ${getProductSVG(p.svgType)}
+          </div>
+          <div class="space-y-2 text-xs text-slate-600">
+            <p><strong class="text-slate-800">Especificaciones Técnicas:</strong> ${p.specs}</p>
+            <p><strong class="text-slate-800">Garantía:</strong> ${p.warranty}</p>
+            <p><strong class="text-slate-800">Disponibilidad en tienda:</strong> <span class="text-emerald-600 font-bold">${p.stock} unidades listas para despacho</span></p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+            <span class="text-2xl font-extrabold text-slate-900">S/ ${p.price.toLocaleString('es-PE', {minimumFractionDigits: 2})}</span>
+            <button onclick="addToCart('${p.id}'); closeProductModal();" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Agregar al Carrito</button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove("hidden");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product || product.stock <= 0) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        if (existing.qty < product.stock) {
+          existing.qty++;
+        } else {
+          showToast("Alcanzaste el límite de stock disponible.");
+          return;
+        }
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`✓ ${product.name} agregado al carrito`);
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById("cartBadge").textContent = totalItems;
+      document.getElementById("drawerCount").textContent = `${totalItems} ítem${totalItems === 1 ? '' : 's'}`;
+      document.getElementById("cartSubtotal").textContent = `S/ ${subtotal.toLocaleString('es-PE', {minimumFractionDigits: 2})}`;
+      document.getElementById("cartTotal").textContent = `S/ ${subtotal.toLocaleString('es-PE', {minimumFractionDigits: 2})}`;
+
+      const container = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 space-y-2">
+          <p class="text-sm font-medium">Tu carrito está vacío</p>
+          <p class="text-xs">Explora el catálogo y agrega productos.</p>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold text-slate-900 truncate">${item.name}</h4>
+            <p class="text-xs text-slate-500 mt-0.5">Cant: ${item.qty} × S/ ${item.price.toLocaleString('es-PE', {minimumFractionDigits: 2})}</p>
+          </div>
+          <button onclick="removeFromCart('${item.id}')" class="text-xs text-rose-500 hover:text-rose-700 font-semibold px-2 py-1">Quitar</button>
+        </div>
+      `).join("");
+    }
+
+    function toggleCartDrawer() {
+      document.getElementById("cartDrawer").classList.toggle("hidden");
+    }
+
+    function checkoutSimulation() {
+      if (cart.length === 0) {
+        showToast("Agrega al menos un producto antes de finalizar.");
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      toggleCartDrawer();
+      showToast("🎉 ¡Pedido confirmado! Revisa tu correo para la boleta/factura.");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    window.onload = function() {
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+    };
+  </script>
+</body>
+</html>
